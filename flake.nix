@@ -4,6 +4,11 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    wallpaper-engine = {
+      url = "git+https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde.git?submodules=1&shallow=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";

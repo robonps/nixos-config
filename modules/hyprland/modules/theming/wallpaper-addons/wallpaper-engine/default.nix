@@ -1,11 +1,17 @@
-{config, lib, pkgs, ...}: let
+{config, lib, pkgs, inputs, ...}: let
   cfg = config.custom.wallpaper.addons.wallpaperEngine;
 in {
   options.custom.wallpaper.addons.wallpaperEngine = {
     enable = lib.mkEnableOption "Wallpaper Engine projects in the Quickshell wallpaper picker";
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.linux-wallpaperengine;
+      default = inputs.wallpaper-engine.packages.${pkgs.stdenv.hostPlatform.system}.generic.overrideAttrs (old: {
+        # The picker and Hyprland rules both identify the renderer by its layer namespace.
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace src/WallpaperEngine/Render/Drivers/Output/WaylandOutputViewport.cpp \
+            --replace-fail 'wlrLayer, "desktop"' 'wlrLayer, "linux-wallpaperengine"'
+        '';
+      });
       description = "Native renderer; override here to test a different package without a global overlay.";
     };
     assetsPath = lib.mkOption {
