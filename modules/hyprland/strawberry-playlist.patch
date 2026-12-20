@@ -1,0 +1,25 @@
+--- a/src/core/mainwindow.cpp
++++ b/src/core/mainwindow.cpp
+@@ -441,2 +441,7 @@
+   // Initialize the UI
++  if (qEnvironmentVariableIsSet("HYPRLAND_INSTANCE_SIGNATURE")) {
++    setAttribute(Qt::WA_TranslucentBackground);
++    // Keep the normal opaque window fill outside the playlist viewport.
++    setAttribute(Qt::WA_NoSystemBackground, false);
++  }
+   ui_->setupUi(this);
+--- a/src/playlist/playlistview.cpp
++++ b/src/playlist/playlistview.cpp
+@@ -1043,2 +1043,12 @@
++  // Replace the default fruit image before painting the playlist rows.
++  if (background_image_type_ == AppearanceSettings::BackgroundImageType::Default &&
++      window()->testAttribute(Qt::WA_TranslucentBackground)) {
++    QPainter background(viewport());
++    QColor tint = palette().color(QPalette::Base);
++    tint.setAlphaF(0.65f);
++    background.setCompositionMode(QPainter::CompositionMode_Source);
++    background.fillRect(event->rect(), tint);
++  }
++
+   // Draw background
+   if (background_image_type_ == AppearanceSettings::BackgroundImageType::Custom || background_image_type_ == AppearanceSettings::BackgroundImageType::Album) {

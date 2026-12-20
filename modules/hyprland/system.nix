@@ -24,9 +24,13 @@
   services.gnome.gnome-keyring.enable = true;
   environment.pathsToLink = [ "/share/thumbnailers" ];
 
-  # GStreamer for file info
   nixpkgs.overlays = [
     (final: prev: {
+      strawberry = prev.strawberry.overrideAttrs (old: {
+        patches = (old.patches or []) ++ [./strawberry-playlist.patch];
+      });
+
+      # GStreamer for file info
       nautilus = prev.nautilus.overrideAttrs (nprev: {
         buildInputs =
           nprev.buildInputs
