@@ -113,15 +113,18 @@ in
   # for g502 mouse
   services.ratbagd = {
     enable = true;
-    # Force NixOS to compile the latest master branch with G502 X support
+    # Pin a revision with G502 X support.
     package = pkgs.libratbag.overrideAttrs (oldAttrs: {
       src = pkgs.fetchFromGitHub {
         owner = "libratbag";
         repo = "libratbag";
         rev = "8235b5bb6032dea15901ab58a8218956f4494d08";
-        # This fetches the absolute latest code definitions
         sha256 = "sha256-0uRBbVI5GrXyUUvDlpa2w5djyRWMbl6rzpdOWR2TkPg=";
       };
+      # This upstream revision already includes the Python 3 SWIG fix.
+      patches = builtins.filter (
+        patch: !(pkgs.lib.hasSuffix "1f4efda9553a5efbbd5be49def22f993ef1410ca.diff" (toString patch))
+      ) (oldAttrs.patches or [ ]);
     });
   };
 

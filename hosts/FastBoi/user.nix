@@ -73,10 +73,16 @@ in {
 
   xdg.configFile."waybar/config.jsonc".source = lib.mkForce (
     pkgs.writeText "fastboi-waybar-config.jsonc" (
-      lib.replaceStrings [ ''"pulseaudio",'' ] [ "" ]
+      lib.replaceStrings [ ''"pulseaudio",'' ''"backlight",'' ] [ "" "" ]
         (builtins.readFile ../../modules/hyprland/modules/waybar/config.jsonc)
     )
   );
+
+  xdg.configFile."swaync/config.json".source = lib.mkForce (let
+    shared = builtins.fromJSON (builtins.readFile ../../modules/hyprland/modules/swaync/config.json);
+  in pkgs.writeText "fastboi-swaync-config.json" (builtins.toJSON (shared // {
+    widgets = lib.remove "backlight" shared.widgets;
+  })));
 
   wayland.windowManager.hyprland.extraLuaFiles."hosts.fastboi" = {
     content = ./hyprland.lua;
