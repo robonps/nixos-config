@@ -66,6 +66,9 @@ in
   systemd.network.enable = false;
 
   networking.hostName = "FastBoi"; # Define your hostname.
+
+  # timesyncd stayed idle on this host even with reachable NTP servers.
+  services.chrony.enable = true;
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
