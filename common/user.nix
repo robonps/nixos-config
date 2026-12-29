@@ -178,6 +178,7 @@
     deezer-desktop
     obsidian
     brave
+    chatgpt
 
     # Comms
     vesktop

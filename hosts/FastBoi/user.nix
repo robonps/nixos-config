@@ -50,6 +50,8 @@ in {
     openrgb-client
     toggle-birghtness
     toggle-microphone
+
+    pkgs.obs-studio
   ];
 
   # Follow Matugen's primary colour with a vibrant, static motherboard tint.
