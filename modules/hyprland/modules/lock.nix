@@ -1,4 +1,4 @@
-{...}: {
+{config, ...}: {
   programs.hyprlock = {
     enable = true;
     settings = {
@@ -7,9 +7,10 @@
       background = [
         {
           monitor = "";
-          path = "screenshot";
-          blur_passes = 3;
-          blur_size = 8;
+          # theme-switcher already blurs the wallpaper for Rofi.
+          path = "${config.xdg.configHome}/rofi/current_wallpaper.jpg";
+          blur_passes = 1;
+          blur_size = 1;
           noise = 0.0117;
           contrast = 0.8916;
           brightness = 0.8172;
